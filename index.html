@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mini-CRM – Déclic Conscient</title>
+  <style>
+    :root{
+      --vert:#A8C1A1;
+      --bleu-clair:#B8CBD0;
+      --bleu-nuit:#344D59;
+      --beige:#FFFAF3;
+      --azur-gris:#9BB0B8;
+      --terracotta:#D49A89;
+      --marron:#815133;
+
+      --bg: var(--beige);
+      --card: #ffffff;
+      --text: var(--bleu-nuit);
+      --muted: #5c6b74;
+      --border: rgba(52,77,89,.18);
+      --shadow: 0 10px 30px rgba(52,77,89,.10);
+      --radius: 18px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background: radial-gradient(1200px 600px at 20% -10%, rgba(168,193,161,.45), transparent 55%),
+                  radial-gradient(900px 500px at 90% 10%, rgba(184,203,208,.55), transparent 55%),
+                  var(--bg);
+      min-height:100vh;
+    }
+    header{
+      padding: 26px 18px 10px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .topbar{
+      display:flex; gap:12px; flex-wrap:wrap; align-items:flex-end; justify-content:space-between;
+    }
+    h1{
+      margin:0;
+      font-size: clamp(20px, 2.2vw, 28px);
+      letter-spacing:.2px;
+    }
+    .subtitle{
+      margin:6px 0 0;
+      color:var(--muted);
+      font-size: 14px;
+      line-height:1.4;
+    }
+
+    main{
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 10px 18px 40px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:14px;
+    }
+    @media (max-width: 980px){
+      .grid{grid-template-columns: 1fr}
+    }
+
+    .card{
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .card .hd{
+      padding: 14px 14px 10px;
+      border-bottom: 1px solid var(--border);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      background: linear-gradient(90deg, rgba(184,203,208,.35), rgba(168,193,161,.22));
+    }
+    .card .hd strong{
+      font-size: 14px;
+      letter-spacing:.2px;
+    }
+    .card .bd{ padding: 14px; }
+
+    .controls{
+      display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+    }
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(255,250,243,.7);
+    }
+    .pill label{ font-size: 12px; color: var(--muted); }
+    input[type="search"], input[type="text"], input[type="email"], input[type="tel"], input[type="date"], select, textarea{
+      width:100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      outline:none;
+      font-size: 14px;
+      background: rgba(255,255,255,.9);
+      color: var(--text);
+    }
+    textarea{ min-height: 92px; resize: vertical; }
+
+    .btnrow{ display:flex; gap:10px; flex-wrap:wrap; }
+    button{
+      border:0;
+      cursor:pointer;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing:.2px;
+      color: var(--bleu-nuit);
+      background: rgba(184,203,208,.55);
+      transition: transform .05s ease, filter .15s ease;
+    }
+    button:hover{ filter: brightness(0.98); }
+    button:active{ transform: translateY(1px); }
+    .primary{
+      background: linear-gradient(135deg, rgba(168,193,161,.95), rgba(184,203,208,.75));
+    }
+    .danger{
+      background: rgba(212,154,137,.55);
+    }
+    .ghost{
+      background: rgba(155,176,184,.20);
+      border: 1px dashed rgba(52,77,89,.22);
+    }
+
+    .stats{
+      display:flex; gap:10px; flex-wrap:wrap;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .stat{
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.6);
+    }
+
+    table{
+      width:100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td{
+      padding: 10px 8px;
+      border-bottom: 1px solid rgba(52,77,89,.10);
+      vertical-align: top;
+    }
+    th{
+      text-align:left;
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: .3px;
+      text-transform: uppercase;
+    }
+    tr:hover td{ background: rgba(184,203,208,.12); }
+    .tag{
+      display:inline-flex; align-items:center; gap:6px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 12px;
+      border: 1px solid rgba(52,77,89,.18);
+      white-space:nowrap;
+    }
+    .s-prospect{ background: rgba(155,176,184,.18); }
+    .s-contacte{ background: rgba(184,203,208,.28); }
+    .s-rdv{ background: rgba(168,193,161,.25); }
+    .s-proposition{ background: rgba(212,154,137,.22); }
+    .s-client{ background: rgba(168,193,161,.40); }
+    .s-suivi{ background: rgba(129,81,51,.10); }
+
+    .muted{ color: var(--muted); font-size: 12px; }
+    .small{ font-size: 12px; }
+    .two{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:10px;
+    }
+    @media (max-width: 520px){
+      .two{grid-template-columns:1fr}
+    }
+
+    .footer-note{
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .kbd{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      border: 1px solid var(--border);
+      border-bottom-width: 2px;
+      border-radius: 8px;
+      padding: 2px 6px;
+      background: rgba(255,255,255,.7);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <div>
+        <h1>Mini-CRM – Déclic Conscient</h1>
+        <p class="subtitle">Suivi simple des prospects / RDV / clients. Données stockées localement dans ton navigateur (export/import inclus).</p>
+      </div>
+      <div class="stats" id="stats"></div>
+    </div>
+  </header>
+
+  <main>
+    <div class="grid">
+      <!-- LISTE -->
+      <section class="card">
+        <div class="hd">
+          <strong>Contacts</strong>
+          <div class="controls">
+            <div class="pill" style="gap:10px;">
+              <label for="q">Recherche</label>
+              <input id="q" type="search" placeholder="nom, email, note, source…" style="width:240px; max-width:55vw;" />
+            </div>
+            <div class="pill">
+              <label for="statusFilter">Statut</label>
+              <select id="statusFilter">
+                <option value="">Tous</option>
+                <option value="prospect">Prospect</option>
+                <option value="contacte">Contacté</option>
+                <option value="rdv">RDV</option>
+                <option value="proposition">Proposition</option>
+                <option value="client">Client</option>
+                <option value="suivi">Suivi</option>
+              </select>
+            </div>
+            <button class="ghost" id="newBtn" title="Nouveau (Ctrl+N)">+ Nouveau</button>
+          </div>
+        </div>
+
+        <div class="bd" style="padding-top:10px;">
+          <div class="btnrow" style="margin-bottom:10px;">
+            <button id="exportJsonBtn">Exporter JSON</button>
+            <button id="importJsonBtn">Importer JSON</button>
+            <button id="exportCsvBtn">Exporter CSV</button>
+            <button class="danger" id="wipeBtn" title="Effacer toutes les données">Tout effacer</button>
+          </div>
+
+          <div class="muted" style="margin-bottom:10px;">
+            Astuce : <span class="kbd">Ctrl</span> + <span class="kbd">N</span> pour créer une fiche rapidement.
+          </div>
+
+          <div style="overflow:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nom</th>
+                  <th>Statut</th>
+                  <th>Relance</th>
+                  <th>Prochaine action</th>
+                  <th>Source</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- FORM -->
+      <aside class="card">
+        <div class="hd">
+          <strong id="formTitle">Nouvelle fiche</strong>
+          <button class="ghost" id="clearFormBtn">Réinitialiser</button>
+        </div>
+        <div class="bd">
+          <form id="form">
+            <input type="hidden" id="id" />
+            <div class="two">
+              <div>
+                <label class="muted small" for="name">Nom</label>
+                <input id="name" type="text" placeholder="Ex : Sophie D." required />
+              </div>
+              <div>
+                <label class="muted small" for="status">Statut</label>
+                <select id="status" required>
+                  <option value="prospect">Prospect</option>
+                  <option value="contacte">Contacté</option>
+                  <option value="rdv">RDV</option>
+                  <option value="proposition">Proposition</option>
+                  <option value="client">Client</option>
+                  <option value="suivi">Suivi</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="two" style="margin-top:10px;">
+              <div>
+                <label class="muted small" for="email">Email</label>
+                <input id="email" type="email" placeholder="ex@mail.com" />
+              </div>
+              <div>
+                <label class="muted small" for="phone">Téléphone</label>
+                <input id="phone" type="tel" placeholder="06…" />
+              </div>
+            </div>
+
+            <div class="two" style="margin-top:10px;">
+              <div>
+                <label class="muted small" for="source">Source</label>
+                <input id="source" type="text" placeholder="Payhip / YouTube / Insta / Fil rouge…" />
+              </div>
+              <div>
+                <label class="muted small" for="nextDate">Date de relance</label>
+                <input id="nextDate" type="date" />
+              </div>
+            </div>
+
+            <div style="margin-top:10px;">
+              <label class="muted small" for="nextAction">Prochaine action</label>
+              <input id="nextAction" type="text" placeholder="Ex : proposer une séance Déclic / envoyer lien espace guidé…" />
+            </div>
+
+            <div style="margin-top:10px;">
+              <label class="muted small" for="notes">Notes</label>
+              <textarea id="notes" placeholder="Contexte, blocage, besoin, infos importantes…"></textarea>
+            </div>
+
+            <div class="btnrow" style="margin-top:12px;">
+              <button class="primary" type="submit" id="saveBtn">Enregistrer</button>
+              <button type="button" class="ghost" id="duplicateBtn" title="Dupliquer la fiche">Dupliquer</button>
+              <button type="button" class="danger" id="deleteBtn" title="Supprimer la fiche">Supprimer</button>
+            </div>
+
+            <p class="footer-note">
+              💡 Sauvegarde : pense à exporter un JSON de temps en temps (ça te permet de restaurer partout).
+            </p>
+          </form>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <input type="file" id="fileInput" accept="application/json" style="display:none" />
+
+  <script>
+    // ====== Mini CRM (localStorage) ======
+    const STORAGE_KEY = "mhc_mini_crm_v1";
+
+    const el = (id) => document.getElementById(id);
+
+    const state = {
+      items: [],
+      selectedId: null,
+      q: "",
+      statusFilter: ""
+    };
+
+    function uid(){
+      return "c_" + Math.random().toString(16).slice(2) + "_" + Date.now().toString(16);
+    }
+
+    function load(){
+      try{
+        const raw = localStorage.getItem(STORAGE_KEY);
+        state.items = raw ? JSON.parse(raw) : [];
+      }catch(e){
+        state.items = [];
+      }
+    }
+
+    function save(){
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.items));
+      render();
+    }
+
+    function byId(id){
+      return state.items.find(x => x.id === id);
+    }
+
+    function normalize(str){
+      return (str || "").toLowerCase().trim();
+    }
+
+    function statusLabel(s){
+      return ({
+        prospect: "Prospect",
+        contacte: "Contacté",
+        rdv: "RDV",
+        proposition: "Proposition",
+        client: "Client",
+        suivi: "Suivi"
+      })[s] || s;
+    }
+
+    function statusClass(s){
+      return ({
+        prospect: "s-prospect",
+        contacte: "s-contacte",
+        rdv: "s-rdv",
+        proposition: "s-proposition",
+        client: "s-client",
+        suivi: "s-suivi"
+      })[s] || "s-prospect";
+    }
+
+    function fmtDate(d){
+      if(!d) return "";
+      try{
+        const dt = new Date(d + "T00:00:00");
+        const dd = dt.toLocaleDateString("fr-FR", { year:"numeric", month:"short", day:"2-digit" });
+        return dd;
+      }catch(e){
+        return d;
+      }
+    }
+
+    function computeStats(){
+      const total = state.items.length;
+      const counts = {prospect:0, contacte:0, rdv:0, proposition:0, client:0, suivi:0};
+      state.items.forEach(x => counts[x.status] = (counts[x.status]||0)+1);
+      const due = state.items.filter(x => x.nextDate && (new Date(x.nextDate+"T00:00:00") <= new Date())).length;
+      return { total, counts, due };
+    }
+
+    function renderStats(){
+      const { total, counts, due } = computeStats();
+      const wrap = el("st
